@@ -21,3 +21,6 @@ INSERT INTO pets (name, kind, age, owner_id) VALUES
     ('Кеша', 'папуга', NULL, 2);
 UPDATE pets SET age = 4 WHERE name = 'Мурка' RETURNING name, age;
 
+SELECT name, age FROM pets
+WHERE age IS NOT NULL AND kind IN ('кіт', 'пес')
+ORDER BY age DESC LIMIT 10 OFFSET 0;
