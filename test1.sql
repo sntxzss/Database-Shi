@@ -24,3 +24,11 @@ UPDATE pets SET age = 4 WHERE name = 'Мурка' RETURNING name, age;
 SELECT name, age FROM pets
 WHERE age IS NOT NULL AND kind IN ('кіт', 'пес')
 ORDER BY age DESC LIMIT 10 OFFSET 0;
+
+SELECT o.name, COUNT(p.id) AS pets, MAX(p.age) AS oldest
+FROM owners o LEFT JOIN pets p ON p.owner_id = o.id
+GROUP BY o.id, o.name HAVING COUNT(p.id) < 2
+ORDER BY pets DESC;
+
+DELETE FROM owners WHERE name = 'Оля' RETURNING name;
+SELECT name FROM pets;
